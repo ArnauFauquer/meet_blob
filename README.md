@@ -118,7 +118,7 @@ returns to the page, and the scripts' `--session` can be any value. The backend 
 at startup. Never turn it on where other machines can reach Blob.
 
 Pocket ID setup: create an OIDC client with callback URL `PUBLIC_URL/auth/callback` (for example
-`https://blob.faukinator.com/auth/callback`), either confidential (set `OIDC_CLIENT_SECRET`) or
+`https://blob.example.com/auth/callback`), either confidential (set `OIDC_CLIENT_SECRET`) or
 public with PKCE, and optionally restrict it to a group under "Allowed user groups". Create the
 groups `blob-sound` and `blob-wake`.
 
@@ -186,4 +186,4 @@ Actions are pinned by commit SHA; the workflows default to `contents: read`.
 
 ## Deployment
 
-The container image (`Dockerfile`) is built and pushed to `ghcr.io/arnaufauquer/meet_blob` by `.github/workflows/image.yml` (tags `X.Y.Z` from conventional commits, `sha-<short commit>` and `latest`); Renovate in home_lab deploys each new `X.Y.Z`. The repository and the image are public, so `docker pull ghcr.io/arnaufauquer/meet_blob:X.Y.Z` needs no login. The Kubernetes side lives in the `home_lab` repo (branch `feat/blob`: Helm chart `faukinator/blob`, Argo application, Terraform secret, and a NetworkPolicy for Hermes). Read `deploy/README.md` and `docs/notes/deploy.md` first. Alerts are created through `POST /alerts` (see `docs/alerts.md`). What was verified, and what was not, is in `docs/coordination/integration.md`.
+The container image (`Dockerfile`) is built and pushed to `ghcr.io/arnaufauquer/meet_blob` by `.github/workflows/image.yml` (tags `X.Y.Z` from conventional commits, `sha-<short commit>` and `latest`); Renovate in home_lab deploys each new `X.Y.Z`. The repository and the image are public, so `docker pull ghcr.io/arnaufauquer/meet_blob:X.Y.Z` needs no login. The Kubernetes side lives in the `home_lab` repo (branch `feat/blob`: Helm chart `apps/blob`, Argo application, Terraform secret, and a NetworkPolicy for Hermes). Read `deploy/README.md` first. Alerts are created through `POST /alerts` (see `docs/alerts.md`).

@@ -79,9 +79,9 @@ def test_secure_cookie_on_https(app_factory: Any, pocket_id: FakePocketId) -> No
 
 
 def test_groups_decide_the_flags(web: TestClient, pocket_id: FakePocketId) -> None:
-    sign_in(web, pocket_id, preferred_username=None, name="Arnau", groups=None)
+    sign_in(web, pocket_id, preferred_username=None, name="Alex", groups=None)
     cfg = web.get("/device-config").json()
-    assert (cfg["device"], cfg["sound"], cfg["wake"]) == ("Arnau", False, False)
+    assert (cfg["device"], cfg["sound"], cfg["wake"]) == ("Alex", False, False)
 
 
 def test_signing_in_again_replaces_the_session(web: TestClient, pocket_id: FakePocketId) -> None:

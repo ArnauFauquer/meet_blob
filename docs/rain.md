@@ -74,7 +74,7 @@ forecast. For Barcelona the default `best_match` gives smooth, interpolated-look
 AROME HD covers Catalonia: `RAIN_SOON_MODEL=meteofrance_seamless` gives native quarters for the
 next ~2 days (null after that, which the rule treats as dry; only the next 30 minutes matter).
 The code's default stays `best_match` because it works anywhere. The home deployment sets
-`RAIN_SOON_MODEL=meteofrance_seamless` (home_lab, `faukinator/blob/values.yaml`, `env:`, next to
+`RAIN_SOON_MODEL=meteofrance_seamless` (home_lab, `apps/blob/values.yaml`, `env:`, next to
 `WEATHER_LAT` and `WEATHER_LON`). A home elsewhere in Catalonia or France should do the same.
 The setting is ignored by an image without this feature, so it can go in before the image.
 

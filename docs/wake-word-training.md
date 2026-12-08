@@ -96,7 +96,7 @@ saying the phrase, on the tablet's own microphone. On Kokoro voices (31 differen
 harder than one household) it took held-out "hey blob" from about 55 % to 84 % and kept "hey bob"
 and "hey blog" at 5 %; the page computes the same scores as Python (0.982 / 0.982, 0.069 / 0.071).
 
-1.  Turn on `DEBUG_AUDIO_DIR` on the backend (home_lab `faukinator/blob/values.yaml`). The page
+1.  Turn on `DEBUG_AUDIO_DIR` on the backend (home_lab `apps/blob/values.yaml`). The page
     reads `debug_audio: true` from `/device-config` and sends `wake_clip` audio; the backend keeps
     it in `<DEBUG_AUDIO_DIR>/wake/<label>/` (the newest `DEBUG_WAKE_KEEP`, 500, per label). The
     file name ends with the peak score, `_p0420.wav`.

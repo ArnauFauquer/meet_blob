@@ -1,6 +1,5 @@
 # Blob
 
-*   **Author:** Arnau Fauquer (arnau.fauquer@gmail.com)
 *   **Status:** Draft
 *   **Date:** 2026-11-12
 
@@ -382,14 +381,14 @@ The fixed fallback lines are text constants in `voices.py` (Spanish and English)
 
 ## Alternatives Considered
 
-Source: the "Alternatives Weighed" section and the Prior Art section of `docs/designs/blob.md`, plus the decisions made in review rounds 1 and 2. Where the author asked for a simple default and accepted a recommendation, the entry says so. Deferred items are not rejections.
+Source: the concept brief, plus the decisions made in review rounds 1 and 2. Where the author asked for a simple default and accepted a recommendation, the entry says so. Deferred items are not rejections.
 
 ### Alternative A: Blob as a display layer on Home Assistant
 
 *   **What it is**: Install Voice Satellite (or Kiosk Satellite on the tablet) and a community Hermes conversation agent. Build only a Home Assistant custom card with the three.js blob, reading satellite state, timers and alert entities.
 *   **Pros**: Removes the wake word, voice-activity detection, model serving, turn lock, alerts API, SQLite and TLS work. Voice Satellite already runs a wake word in the browser, and Kiosk Satellite (a separate Android app by the same author) runs it natively on the tablet.
 *   **Cons**: Needs Home Assistant. Voice Satellite skins accept only CSS overrides, and hiding its overlay is unverified. The blob cannot follow microphone volume unless a level is exposed. Hermes integrations are community projects of unknown maturity and some need very recent Home Assistant versions.
-*   **Decision and rationale**: Rejected by author: Blob must be a general assistant and not tied to Home Assistant. Hermes handles Home Assistant through its own integration. The plan keeps this as the fallback if the tablet or wake-word test fails (see the switch conditions in `docs/designs/blob.md`).
+*   **Decision and rationale**: Rejected by author: Blob must be a general assistant and not tied to Home Assistant. Hermes handles Home Assistant through its own integration. The plan keeps this as the fallback if the tablet or wake-word test fails.
 
 ### Alternative B: Fork Voice Satellite and add a Blob skin
 
@@ -544,7 +543,6 @@ Source: the "Alternatives Weighed" section and the Prior Art section of `docs/de
 
 ## Additional Resources
 
-*   [Concepts brief and RFC](./blob.md) (section "Current Design"): where this design comes from, with the review history. [`review_round2.md`](./review_round2.md) has the second review.
 *   [Hermes Agent API server](https://hermes-agent.nousresearch.com/docs/user-guide/features/api-server)
 *   [Hermes voice mode](https://github.com/nousresearch/hermes-agent/blob/main/website/docs/user-guide/features/voice-mode.md) (not used, studied)
 *   [Hermes wake word](https://hermes-agent.nousresearch.com/docs/user-guide/features/wake-word) (not used, studied)
@@ -578,7 +576,7 @@ Source: the "Alternatives Weighed" section and the Prior Art section of `docs/de
 
 ## Detailed Implementation Plan
 
-All paths are relative to the repository root (`/home/arnau/workspace/meet_blob`). Slice tags: **S0** spikes, **S1** tap-to-talk on the desktop, **S2** tablet and deployment, **S3** hands-free, **S4** alerts and timers. Each file appears once; a file touched by several slices lists them in its tag and gives one bullet per slice. Package versions are pinned at first install, not named here. Choices made for the layout: `uv` for Python, Vite and TypeScript for the page, `pytest` and `vitest` for tests, plain YAML for Kubernetes manifests (author's choice).
+All paths are relative to the repository root. Slice tags: **S0** spikes, **S1** tap-to-talk on the desktop, **S2** tablet and deployment, **S3** hands-free, **S4** alerts and timers. Each file appears once; a file touched by several slices lists them in its tag and gives one bullet per slice. Package versions are pinned at first install, not named here. Choices made for the layout: `uv` for Python, Vite and TypeScript for the page, `pytest` and `vitest` for tests, plain YAML for Kubernetes manifests (author's choice).
 
 Two sets of choices were delegated by the author and made in this plan: the Kokoro package (entry 13) and the cluster defaults for the manifests (entries 60 to 67). The Kokoro choice is a decision. The cluster defaults are assumptions about the author's homelab that the plan cannot know; each is marked `ASSUMED` where it appears and must be checked before the first deploy.
 

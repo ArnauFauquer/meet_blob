@@ -1,8 +1,7 @@
 # Deploying Blob
 
 Blob ships as one container image. The Kubernetes definitions live in the home_lab repo
-(`faukinator/blob/` Helm chart, `applications/blob.yaml` Argo CD app, `terraform/blob-secret.tf`).
-Decisions and open issues: [docs/notes/deploy.md](../docs/notes/deploy.md).
+(`apps/blob/` Helm chart, `applications/blob.yaml` Argo CD app, `terraform/blob-secret.tf`).
 
 ## The image
 
@@ -26,7 +25,7 @@ bumps the minor, `BREAKING CHANGE` or `!` the major, anything else the patch. It
 `GITHUB_TOKEN`.
 
 Deploys are automatic: Renovate (hourly, in home_lab) sees the new `X.Y.Z`, rewrites
-`image.tag` in `faukinator/blob/values.yaml` as `X.Y.Z@sha256:<digest>` and automerges; Argo CD
+`image.tag` in `apps/blob/values.yaml` as `X.Y.Z@sha256:<digest>` and automerges; Argo CD
 then syncs. Rollback = revert that Renovate commit in home_lab.
 
 Run locally without a GPU or real models:
@@ -63,7 +62,7 @@ Environment the chart must provide:
 | `HERMES_URL` | values (`http://hermes-agent.hermes-agent.svc.cluster.local:8642`) |
 | `HERMES_MODEL` | values (`hermes-agent`) |
 | `TZ` | values (`Europe/Madrid`; quiet hours and recurring alerts are local time; must be an IANA zone name) |
-| `PUBLIC_URL` | values (`https://blob.faukinator.com`) |
+| `PUBLIC_URL` | values (`https://blob.example.com`) |
 | `OIDC_ISSUER` | values (Pocket ID's public URL, the browser must reach the same URL) |
 | `OIDC_CLIENT_ID` | values (from the Pocket ID client) |
 | `WEATHER_LAT`, `WEATHER_LON` | values (Barcelona); the idle weather and the rain alert are off without them |
@@ -84,10 +83,10 @@ Every other setting keeps the default in `backend/blob/config.py`.
 3. No ghcr pull Secret is needed: meet_blob and its package `ghcr.io/arnaufauquer/meet_blob` are
    public. The chart's `imagePullSecrets` entry can be emptied (`[]`); a missing Secret only makes
    the kubelet log a warning, the pull still works.
-4. `image.tag` in `faukinator/blob/values.yaml` holds `X.Y.Z@sha256:<digest>`; Renovate keeps it
+4. `image.tag` in `apps/blob/values.yaml` holds `X.Y.Z@sha256:<digest>`; Renovate keeps it
    current. The chart refuses to render without it.
-5. Point `blob.faukinator.com` at Traefik if the Pi-hole wildcard does not already cover it.
-6. In Pocket ID: an OIDC client with callback `https://blob.faukinator.com/auth/callback`, the
+5. Point `blob.example.com` at Traefik if the Pi-hole wildcard does not already cover it.
+6. In Pocket ID: an OIDC client with callback `https://blob.example.com/auth/callback`, the
    groups `blob-sound` and `blob-wake`, and a kiosk user for the tablet in both groups.
-7. Open `https://blob.faukinator.com/` on the tablet and sign in as the kiosk user once. A tablet
+7. Open `https://blob.example.com/` on the tablet and sign in as the kiosk user once. A tablet
    already open on the old page reloads by itself at the next deploy and goes to sign-in.

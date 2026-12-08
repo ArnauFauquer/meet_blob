@@ -11,7 +11,7 @@ def test_flags_come_from_groups(tmp_path: Any) -> None:
     s = make_settings(tmp_path)
     kiosk = device_for(User("1", "tablet", ("blob-sound", "blob-wake", "family")), s)
     assert (kiosk.name, kiosk.sound, kiosk.wake) == ("tablet", True, True)
-    person = device_for(User("2", "arnau", ("family",)), s)
+    person = device_for(User("2", "alex", ("family",)), s)
     assert (person.sound, person.wake) == (False, False)
     custom = make_settings(tmp_path, oidc_sound_group="chimes", oidc_wake_group="hands-free")
     assert device_for(User("3", "x", ("hands-free",)), custom).wake
