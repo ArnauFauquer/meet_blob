@@ -16,13 +16,13 @@
   "dependencies": {
     "@ricky0123/vad-web": "^0.0.31",
     "onnxruntime-web": "^1.31.1",
-    "three": "^0.187.0"
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.0",
     "@types/node": "^26.6.6",
-    "@types/three": "^0.187.0",
+    "@types/three": "^0.188.0",
     "@types/ws": "^8.18.2",
     "eslint": "^10.14.0",
     "globals": "^17.14.0",
